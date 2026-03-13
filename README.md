@@ -1,36 +1,71 @@
-This is a [Next.js](https://nextjs.org) project bootstrapped with [`create-next-app`](https://nextjs.org/docs/app/api-reference/cli/create-next-app).
+# Sikkim Government College Burtuk (SGC Burtuk) Website
 
-## Getting Started
+Welcome to the official repository for the Sikkim Government College Burtuk website. This project aims to provide a modern, responsive, and user-friendly platform for students, faculty, and visitors to explore college information, departments, courses, and campus life.
 
-First, run the development server:
+## 🚀 Built With
 
+- **Framework**: [Next.js 14](https://nextjs.org/) (App Router)
+- **Styling**: [Tailwind CSS](https://tailwindcss.com/)
+- **Icons**: [Lucide React](https://lucide.dev/)
+- **Components**: [shadcn/ui](https://ui.shadcn.com/)
+- **Language**: [TypeScript](https://www.typescriptlang.org/)
+
+## ✨ Features
+
+- **Dynamic Hero Section**: Interactive background and key stats.
+- **Academic Programs**: Detailed breakdown of BA, B.Com, and MA courses.
+- **Department Overviews**: Information about various college departments.
+- **Principal's Message**: A dedicated section for leadership communication.
+- **News & Notices**: Stay updated with the latest college announcements.
+- **Campus Life**: Glimpses into sports, hostels, NSS/NCC, and cultural events.
+- **Photo Gallery**: A visual journey through the college campus.
+- **Responsive Design**: Optimized for all devices from mobile to desktop.
+
+## 🛠️ Getting Started
+
+### Prerequisites
+
+- Node.js 18.x or later
+- npm or yarn
+
+### Installation
+
+1. Clone the repository:
+   ```bash
+   git clone https://github.com/BrozG/Burtuk-Website.git
+   ```
+2. Install dependencies:
+   ```bash
+   npm install
+   ```
+
+### Development
+
+Run the development server:
 ```bash
 npm run dev
-# or
-yarn dev
-# or
-pnpm dev
-# or
-bun dev
 ```
-
 Open [http://localhost:3000](http://localhost:3000) with your browser to see the result.
 
-You can start editing the page by modifying `app/page.tsx`. The page auto-updates as you edit the file.
+## 🖼️ Image Management
 
-This project uses [`next/font`](https://nextjs.org/docs/app/building-your-application/optimizing/fonts) to automatically optimize and load [Geist](https://vercel.com/font), a new font family for Vercel.
+All stock images have been removed and replaced with local path placeholders. To update the website with your own images, place them in the `public/images/` directory with the following exact filenames:
 
-## Learn More
+| Section | Filename |
+| :--- | :--- |
+| **Hero** | `hero-bg.jpg` |
+| **Principal** | `principal.jpg` |
+| **Gallery** | `gallery-1.jpg`, `gallery-2.jpg`, `gallery-3.jpg`, `gallery-4.jpg` |
+| **Courses** | `course-ba.jpg`, `course-bcom.jpg`, `course-ma.jpg` |
+| **Campus Life** | `life-sports.jpg`, `life-hostel.jpg`, `life-nss.jpg`, `life-cultural.jpg` |
 
-To learn more about Next.js, take a look at the following resources:
+## 📁 Project Structure
 
-- [Next.js Documentation](https://nextjs.org/docs) - learn about Next.js features and API.
-- [Learn Next.js](https://nextjs.org/learn) - an interactive Next.js tutorial.
+- `src/app/`: Next.js App Router pages and global styles.
+- `src/components/`: Reusable React components (Navbar, Hero, Gallery, etc.).
+- `src/components/ui/`: UI primitives from shadcn/ui.
+- `src/data/`: Static data for navigation and content.
+- `public/`: Static assets like images and icons.
 
-You can check out [the Next.js GitHub repository](https://github.com/vercel/next.js) - your feedback and contributions are welcome!
-
-## Deploy on Vercel
-
-The easiest way to deploy your Next.js app is to use the [Vercel Platform](https://vercel.com/new?utm_medium=default-template&filter=next.js&utm_source=create-next-app&utm_campaign=create-next-app-readme) from the creators of Next.js.
-
-Check out our [Next.js deployment documentation](https://nextjs.org/docs/app/building-your-application/deploying) for more details.
+---
+*Empowering minds, shaping futures — Sikkim Government College Burtuk.*

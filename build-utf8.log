@@ -1,0 +1,60 @@
+﻿
+> burtuk-college@0.1.0 build
+> next build
+
+  Γû▓ Next.js 14.2.35
+
+   Creating an optimized production build ...
+ Γ£ô Compiled successfully
+   Linting and checking validity of types ...
+node.exe : 
+At C:\Program Files\nod
+ejs\npm.ps1:29 char:3
++   & $NODE_EXE 
+$NPM_CLI_JS $args
++   ~~~~~~~~~~~~~~~~~~~
+~~~~~~~~~~
+    + CategoryInfo     
+         : NotSpecifi  
+  ed: (:String) [],    
+ RemoteException
+    + FullyQualifiedEr 
+   rorId : NativeComm  
+  andError
+ 
+Failed to compile.
+
+./src/components/Depart
+ments.tsx
+37:35  Error: 'index' 
+is defined but never 
+used.  @typescript-esli
+nt/no-unused-vars
+
+./src/components/Navbar
+.tsx
+5:24  Error: 'X' is 
+defined but never 
+used.  @typescript-esli
+nt/no-unused-vars
+5:27  Error: 
+'ChevronDown' is 
+defined but never 
+used.  @typescript-esli
+nt/no-unused-vars
+
+./src/components/Princi
+palMessage.tsx
+53:26  Error: `'` can 
+be escaped with 
+`&apos;`, `&lsquo;`, 
+`&#39;`, `&rsquo;`.  re
+act/no-unescaped-entiti
+es
+
+info  - Need to 
+disable some ESLint 
+rules? Learn more 
+here: https://nextjs.or
+g/docs/basic-features/e
+slint#disabling-rules

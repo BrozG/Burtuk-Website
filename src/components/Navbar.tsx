@@ -2,6 +2,7 @@
 
 import * as React from "react";
 import Link from "next/link";
+import Image from "next/image";
 import { Search, Menu, X, GraduationCap, Facebook, Youtube, ChevronDown } from "lucide-react";
 import { navigationData } from "@/data/navigation";
 
@@ -39,6 +40,9 @@ export function Navbar() {
     return () => { document.body.style.overflow = ""; };
   }, [mobileOpen]);
 
+  const topRow = navigationData.slice(0, 6);
+  const bottomRow = navigationData.slice(6);
+
   return (
     <>
       <header className="sticky top-0 z-50 w-full">
@@ -50,8 +54,8 @@ export function Navbar() {
             </span>
             <div className="flex gap-4 items-center">
               {[{ icon: <Facebook size={13} />, label: "Facebook" },
-                { icon: <XIcon />, label: "X" },
-                { icon: <Youtube size={13} />, label: "YouTube" }].map(({ icon, label }) => (
+              { icon: <XIcon />, label: "X" },
+              { icon: <Youtube size={13} />, label: "YouTube" }].map(({ icon, label }) => (
                 <a key={label} href="#" aria-label={label} className="text-slate-400 hover:text-amber-400 transition-colors">
                   {icon}
                 </a>
@@ -65,57 +69,103 @@ export function Navbar() {
           ref={navRef}
           className={`bg-white border-b border-slate-100 transition-shadow ${scrolled ? "shadow-md" : ""}`}
         >
-          <div className="max-w-7xl mx-auto px-4 sm:px-6 h-16 sm:h-[72px] flex items-center justify-between gap-4">
+          <div className="max-w-7xl mx-auto px-4 sm:px-6 py-3 flex items-center justify-between gap-4">
             {/* Logo */}
             <Link href="/" className="flex items-center gap-3 shrink-0">
-              <div className="w-10 h-10 rounded-xl bg-slate-900 flex items-center justify-center shrink-0">
-                <GraduationCap size={20} className="text-amber-400" />
+              <div className="w-14 h-14 rounded-xl bg-slate-100 flex items-center justify-center shrink-0 overflow-hidden border border-slate-200">
+                <Image
+                  src="/images/logo.jpg"
+                  alt="SGC Burtuk Logo"
+                  width={56}
+                  height={56}
+                  className="object-cover"
+                />
               </div>
               <div className="flex flex-col">
-                <span className="font-bold text-lg leading-tight text-slate-900 tracking-tight">SGC Burtuk</span>
-                <span className="hidden lg:block text-[10px] text-slate-400 tracking-widest uppercase">Sikkim Government College</span>
+                <span className="font-bold text-xl leading-tight text-slate-900 tracking-tight text-nowrap">SGC Burtuk</span>
+                <span className="hidden lg:block text-[11px] text-slate-400 tracking-widest uppercase text-nowrap">Sikkim Government College</span>
               </div>
             </Link>
 
-            {/* Desktop nav links */}
-            <div className="hidden lg:flex items-center flex-1 justify-center">
-              <div className="flex items-center flex-wrap justify-center gap-0">
-              {navigationData.map((item) =>
-                item.items ? (
-                  <div key={item.title} className="relative">
-                    <button
-                      onClick={() => setOpenDropdown(openDropdown === item.title ? null : item.title)}
-                      className={`flex items-center gap-0.5 px-2 py-1.5 text-[12px] font-medium rounded-md transition-colors whitespace-nowrap
-                        ${openDropdown === item.title ? "text-slate-900 bg-slate-100" : "text-slate-600 hover:text-slate-900 hover:bg-slate-50"}`}
+            {/* Desktop nav links - Two Rows */}
+            <div className="hidden lg:flex flex-col flex-1 items-center justify-center gap-1">
+              {/* Top Row */}
+              <div className="flex items-center justify-center gap-0">
+                {topRow.map((item) =>
+                  item.items ? (
+                    <div key={item.title} className="relative">
+                      <button
+                        onClick={() => setOpenDropdown(openDropdown === item.title ? null : item.title)}
+                        className={`flex items-center gap-0.5 px-3 py-1.5 text-[14px] font-semibold rounded-md transition-colors whitespace-nowrap
+                          ${openDropdown === item.title ? "text-slate-900 bg-slate-100" : "text-slate-600 hover:text-slate-900 hover:bg-slate-50"}`}
+                      >
+                        {item.title}
+                        <ChevronDown size={12} className={`transition-transform shrink-0 ${openDropdown === item.title ? "rotate-180" : ""}`} />
+                      </button>
+                      {openDropdown === item.title && (
+                        <div className="absolute top-[calc(100%+6px)] left-1/2 -translate-x-1/2 min-w-[220px] bg-white border border-slate-100 rounded-xl shadow-xl overflow-hidden z-50">
+                          {item.items.map((sub) => (
+                            <Link
+                              key={sub.title}
+                              href={sub.href || "#"}
+                              onClick={() => setOpenDropdown(null)}
+                              className="block px-4 py-2.5 text-[14px] text-slate-600 hover:text-slate-900 hover:bg-slate-50 border-l-2 border-transparent hover:border-amber-400 transition-all"
+                            >
+                              {sub.title}
+                            </Link>
+                          ))}
+                        </div>
+                      )}
+                    </div>
+                  ) : (
+                    <Link
+                      key={item.title}
+                      href={item.href || "#"}
+                      className="px-3 py-1.5 text-[14px] font-semibold text-slate-600 hover:text-slate-900 hover:bg-slate-50 rounded-md transition-colors whitespace-nowrap"
                     >
                       {item.title}
-                      <ChevronDown size={11} className={`transition-transform shrink-0 ${openDropdown === item.title ? "rotate-180" : ""}`} />
-                    </button>
-                    {openDropdown === item.title && (
-                      <div className="absolute top-[calc(100%+6px)] left-1/2 -translate-x-1/2 min-w-[190px] bg-white border border-slate-100 rounded-xl shadow-xl overflow-hidden z-50">
-                        {item.items.map((sub) => (
-                          <Link
-                            key={sub.title}
-                            href={sub.href || "#"}
-                            onClick={() => setOpenDropdown(null)}
-                            className="block px-4 py-2.5 text-[13px] text-slate-600 hover:text-slate-900 hover:bg-slate-50 border-l-2 border-transparent hover:border-amber-400 transition-all"
-                          >
-                            {sub.title}
-                          </Link>
-                        ))}
-                      </div>
-                    )}
-                  </div>
-                ) : (
-                  <Link
-                    key={item.title}
-                    href={item.href || "#"}
-                    className="px-2 py-1.5 text-[12px] font-medium text-slate-600 hover:text-slate-900 hover:bg-slate-50 rounded-md transition-colors whitespace-nowrap"
-                  >
-                    {item.title}
-                  </Link>
-                )
-              )}
+                    </Link>
+                  )
+                )}
+              </div>
+              {/* Bottom Row */}
+              <div className="flex items-center justify-center gap-0">
+                {bottomRow.map((item) =>
+                  item.items ? (
+                    <div key={item.title} className="relative">
+                      <button
+                        onClick={() => setOpenDropdown(openDropdown === item.title ? null : item.title)}
+                        className={`flex items-center gap-0.5 px-3 py-1.5 text-[14px] font-semibold rounded-md transition-colors whitespace-nowrap
+                          ${openDropdown === item.title ? "text-slate-900 bg-slate-100" : "text-slate-600 hover:text-slate-900 hover:bg-slate-50"}`}
+                      >
+                        {item.title}
+                        <ChevronDown size={12} className={`transition-transform shrink-0 ${openDropdown === item.title ? "rotate-180" : ""}`} />
+                      </button>
+                      {openDropdown === item.title && (
+                        <div className="absolute top-[calc(100%+6px)] left-1/2 -translate-x-1/2 min-w-[220px] bg-white border border-slate-100 rounded-xl shadow-xl overflow-hidden z-50">
+                          {item.items.map((sub) => (
+                            <Link
+                              key={sub.title}
+                              href={sub.href || "#"}
+                              onClick={() => setOpenDropdown(null)}
+                              className="block px-4 py-2.5 text-[14px] text-slate-600 hover:text-slate-900 hover:bg-slate-50 border-l-2 border-transparent hover:border-amber-400 transition-all"
+                            >
+                              {sub.title}
+                            </Link>
+                          ))}
+                        </div>
+                      )}
+                    </div>
+                  ) : (
+                    <Link
+                      key={item.title}
+                      href={item.href || "#"}
+                      className="px-3 py-1.5 text-[14px] font-semibold text-slate-600 hover:text-slate-900 hover:bg-slate-50 rounded-md transition-colors whitespace-nowrap"
+                    >
+                      {item.title}
+                    </Link>
+                  )
+                )}
               </div>
             </div>
 
@@ -240,8 +290,8 @@ export function Navbar() {
           </Link>
           <div className="flex justify-center gap-5">
             {[{ icon: <Facebook size={16} />, label: "Facebook" },
-              { icon: <XIcon />, label: "X" },
-              { icon: <Youtube size={16} />, label: "YouTube" }].map(({ icon, label }) => (
+            { icon: <XIcon />, label: "X" },
+            { icon: <Youtube size={16} />, label: "YouTube" }].map(({ icon, label }) => (
               <a key={label} href="#" aria-label={label} className="text-slate-400 hover:text-slate-700 transition-colors">
                 {icon}
               </a>
